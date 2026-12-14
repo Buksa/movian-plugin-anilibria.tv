@@ -153,6 +153,17 @@ test('publishes catalog transport errors through metadata state', function () {
     );
 });
 
+test('keeps loaded catalog entries visible after a later page error', function () {
+    var target = page();
+    var deps = dependencies({});
+
+    catalogPage.create(deps).catalog(target, 'Каталог');
+    target.entries = 25;
+    deps.pagerOptions().lifecycle.error(new Error('HTTP 500'));
+
+    assert.strictEqual(target.metadata.error, '');
+});
+
 test('owns search validation and successful projection', function () {
     var target = page();
     var rendered;

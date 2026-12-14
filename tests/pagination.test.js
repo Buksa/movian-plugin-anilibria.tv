@@ -195,7 +195,9 @@ test('ignores a callback after timeout cancellation', function () {
 
     assert.deepStrictEqual(h.events.ends, [{ reason: 'timeout', page: 1 }]);
     assert.deepStrictEqual(h.events.items, []);
-    assert.deepStrictEqual(h.events.more, []);
+    assert.strictEqual(h.events.errors.length, 1);
+    // Re-armed, so Movian asks again and the same page is retried.
+    assert.deepStrictEqual(h.events.more, [true]);
 
     h.loads[0].callback(null, {
         items: ['late'],
@@ -204,7 +206,10 @@ test('ignores a callback after timeout cancellation', function () {
     });
 
     assert.deepStrictEqual(h.events.items, []);
-    assert.deepStrictEqual(h.events.more, []);
+    assert.deepStrictEqual(h.events.more, [true]);
+
+    h.pager.load();
+    assert.strictEqual(h.loads[1].page, 1);
 });
 
 test('renders an error and stops after a failed page load', function () {

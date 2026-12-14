@@ -66,17 +66,16 @@ test('groups and sorts normalized torrents by quality and compatibility', functi
     );
 });
 
-test('keeps malformed torrents renderable with graceful defaults', function () {
-    var model = torrentProjection.build([null, { magnet: 'minimal' }]);
+test('drops unplayable torrents and keeps minimal ones with graceful defaults', function () {
+    var model = torrentProjection.build([null, {}, { magnet: 'minimal' }]);
     var rows = model.groups[0].items;
 
-    assert.strictEqual(model.count, 2);
+    assert.strictEqual(model.count, 1);
     assert.strictEqual(model.groups.length, 1);
     assert.strictEqual(rows[0].quality, 'Другое');
     assert.strictEqual(rows[0].codec, 'Другой');
-    assert.strictEqual(rows[0].url, 'torrent:browse:undefined');
+    assert.strictEqual(rows[0].url, 'torrent:browse:minimal');
     assert.strictEqual(rows[0].noSeeders, true);
-    assert.strictEqual(rows[1].url, 'torrent:browse:minimal');
 });
 
 test('returns an empty projection for missing torrent arrays', function () {

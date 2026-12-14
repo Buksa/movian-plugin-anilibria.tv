@@ -101,7 +101,9 @@ test('installs one inspector that reads current session state', function () {
     registered[0].callback(request);
 
     assert.strictEqual(registered.length, 1);
-    assert.strictEqual(registered[0].pattern, '.*libria.*');
+    var pattern = new RegExp(registered[0].pattern);
+    assert.ok(pattern.test('https://api.anilibria.app/api/v1/anime/releases/1'));
+    assert.ok(!pattern.test('https://dns.google/resolve?type=TXT&name=sw.anilibria.app'));
     assert.strictEqual(registered[0].enabled, false);
     assert.strictEqual(request.headers['User-Agent'], 'Agent One');
     assert.strictEqual(request.headers.Referer, 'https://anilibria.top/');

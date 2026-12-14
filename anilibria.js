@@ -16,7 +16,7 @@ var releaseRouteModule = require('./lib/release-route');
 var plugin = JSON.parse(Plugin.manifest);
 var PREFIX = fmt.PREFIX;
 var LOGO = Plugin.path + plugin.icon;
-var PAGE_SIZE = 25;
+var PAGE_SIZE = api.PAGE_SIZE;
 var RELEASE_VIEW = Plugin.path + 'views/release.view';
 var CATALOG_VIEW = Plugin.path + 'views/grid_video_switcher.view';
 

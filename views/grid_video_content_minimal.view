@@ -2,6 +2,12 @@
 
 #import "skin://theme.view"
 
+// One radius for poster and tint: cornerRadius is baked into each image's
+// alpha at load, so a plain quad on top would square the corners again.
+#define CardRadius() {
+  cornerRadius: 0.8em;
+}
+
 widget(container_z, {
   widget(array, {
     id: "scrollable";
@@ -32,11 +38,14 @@ widget(container_z, {
       widget(container_z, {
         widget(image, {
           source: $self.metadata.icon ?? "skin://graphics/logo.svg";
+          CardRadius();
           aspectConstraint: true;
           color: 0.72 + iir(isNavFocused(), 5) * 0.28;
         });
-        widget(quad, {
-          color: [0.04, 0.07, 0.14];
+        // backdrop, not image: image requests only one texture dimension.
+        widget(backdrop, {
+          source: "pixmap:gradient:10,18,36:10,18,36";
+          CardRadius();
           alpha: select(isNavFocused(), 0.1, 0.28);
         });
         widget(container_y, {

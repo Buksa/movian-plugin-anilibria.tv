@@ -207,6 +207,23 @@ test('orchestrates page scan after the configured delay', function () {
     assert.deepStrictEqual(effects.opened, ['anilibria:episode:3']);
 });
 
+test('skips the dialog when the Release page closed during the delay', function () {
+    var effects = {
+        messages: [],
+        confirm: function (message) { this.messages.push(message); return true; },
+        open: function () {}
+    };
+    var items = [episode('video', 'Episode 1', 'anilibria:episode:1', 1, 0)];
+
+    viewingContinuation.scan({ getItems: function () { return items; } }, {
+        schedule: function (fn) { fn(); },
+        isClosed: function () { return true; },
+        effects: effects
+    });
+
+    assert.deepStrictEqual(effects.messages, []);
+});
+
 test('shares policy state across route coordinators', function () {
     var first = viewingContinuationModule.create();
     var second = viewingContinuationModule.create();

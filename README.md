@@ -8,7 +8,7 @@ Movian (M7) plugin for [AniLibria](https://anilibria.top): catalog, search, Rele
 - `anilibria.js`: service, settings and routes: `anilibria:start`, `anilibria:catalog`, `anilibria:release:<id>`, and the searcher. `anilibria:schedule` exists, but no menu links to it.
 - `lib/`: one module per concern. API and HTTP: `api.js`, `api-session.js`, `transport.js`, `mirror-resolver.js`. Pages: `catalog-page-operations.js`, `pagination.js`, `release-*.js`, `episode-*.js`. Resume: `viewing-continuation.js`. Settings: `plugin-setting-policy.js`, `settings-state.js`.
 - `views/`: GLW views. Catalog grid styles live in `grid_video_switcher.view`, the Release page in `release.view`.
-- `tests/`: Node unit tests, one file per module.
+- `tests/`: Node unit tests.
 - `v1.json`: the AniLibria API v1 OpenAPI schema.
 
 Domain terms (Release, Episode, Franchise, Продолжение просмотра, …) are defined in `CONTEXT.md`. Agent conventions are in `CLAUDE.md` and `docs/agents/`.

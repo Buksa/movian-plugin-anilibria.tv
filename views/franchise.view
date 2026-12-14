@@ -1,3 +1,0 @@
-widget(loader, {
-  source: select($ui.aspect > 1.1, "itemviews/franchise_item.view", "itemviews/franchise_item.view");
-});

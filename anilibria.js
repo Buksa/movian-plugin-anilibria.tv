@@ -8,7 +8,6 @@ var settings = require('movian/settings');
 
 var api = require('./lib/api');
 var fmt = require('./lib/formatters');
-var pageEffectsModule = require('./lib/page-effects');
 var catalogPageModule = require('./lib/catalog-page-operations');
 var settingsStateModule = require('./lib/settings-state');
 var releaseRouteModule = require('./lib/release-route');
@@ -20,7 +19,6 @@ var PAGE_SIZE = api.PAGE_SIZE;
 var RELEASE_VIEW = Plugin.path + 'views/release.view';
 var CATALOG_VIEW = Plugin.path + 'views/grid_video_switcher.view';
 
-var pageEffects = pageEffectsModule.create();
 var settingsState = settingsStateModule.create({ api: api, service: service });
 
 var releaseRoute = releaseRouteModule.create();
